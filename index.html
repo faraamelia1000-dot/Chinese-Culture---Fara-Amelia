@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>China Culture Modern</title>
+<style>
+body { margin:0; font-family: 'Segoe UI', sans-serif; background:#000; color:white; overflow-x:hidden; }
+canvas { position:fixed; top:0; left:0; z-index:-1; }
+.login, .content { display:none; }
+.active { display:block; }
+header { padding:20px; text-align:center; font-size:28px; font-weight:bold; }
+nav { display:flex; flex-wrap:wrap; justify-content:center; gap:20px; background:rgba(0,0,0,0.5); padding:10px; }
+nav a { color:white; text-decoration:none; cursor:pointer; padding:5px 10px; border-radius:8px; transition:0.3s; }
+nav a:hover { background:#ff4d4d; transform:scale(1.1); }
+.container { padding:20px; animation: fadeIn 1s ease; }
+.card { background:rgba(255,255,255,0.1); padding:20px; border-radius:15px; margin-bottom:20px; backdrop-filter: blur(10px); transition:0.3s; }
+.card:hover { transform:translateY(-5px); box-shadow:0 0 20px #ff4d4d; }
+img { width:100%; max-width:500px; border-radius:10px; margin-top:10px; }
+button { padding:10px; border:none; border-radius:10px; background:#ff4d4d; color:white; cursor:pointer; transition:0.3s; }
+button:hover { background:#ff1a1a; transform:scale(1.05); }
+input, textarea { width:100%; padding:10px; margin:5px 0; border-radius:8px; border:none; }
+@keyframes fadeIn { from {opacity:0; transform:translateY(20px);} to {opacity:1; transform:translateY(0);} }
+.glow { font-size:45px; font-weight:900; text-align:center; text-shadow: 0 0 10px #fff, 0 0 20px red, 0 0 30px red; animation: glowAnim 2s infinite alternate; }
+@keyframes glowAnim { from { text-shadow: 0 0 5px #fff; } to { text-shadow: 0 0 20px red; } }
+.typing { text-align:center; font-size:20px; border-right:3px solid white; width:fit-content; margin:auto; white-space:nowrap; overflow:hidden; }
+@media (max-width:768px) { nav { flex-direction:column; } header, .glow, .typing { font-size:2em; } }
+</style>
+</head>
+<body>
+
+<canvas id="bg"></canvas>
+
+<div id="login" class="login active">
+<header>Login China Culture</header>
+<div class="container">
+<input type="text" id="username" placeholder="Username">
+<input type="password" id="password" placeholder="Password">
+<button onclick="login()">Login</button>
+<p id="error" style="color:yellow"></p>
+</div>
+</div>
+
+<div id="content" class="content">
+<header>🇨🇳 China Culture</header>
+<div class="glow">Fara Amelia</div>
+<div id="typingText" class="typing"></div>
+
+<!-- YouTube Embed Musik -->
+<div style="text-align:center; margin-top:20px;">
+  <iframe width="350" height="200"
+    src="https://www.youtube.com/embed/JLU0FcE-7cw?autoplay=1&loop=1&playlist=JLU0FcE-7cw"
+    title="Blue and White Porcelain - Jay Chou"
+    frameborder="0"
+    allow="autoplay; encrypted-media"
+    allowfullscreen>
+  </iframe>
+</div>
+
+<nav>
+<a onclick="showPage('home')">Beranda</a>
+<a onclick="showPage('culture')">Budaya</a>
+<a onclick="showPage('food')">Makanan</a>
+<a onclick="showPage('festival')">Festival</a>
+<a onclick="showPage('admin')">Edit Konten</a>
+</nav>
+
+<div id="home" class="container page">
+<div class="card" id="homeContent">
+<h2>Selamat Datang</h2>
+<p>Website profesional tentang budaya China, dengan animasi, musik, partikel bergerak, dan edit teks & gambar.</p>
+<img src="https://upload.wikimedia.org/wikipedia/commons/3/3c/Chinese_traditional_dance.jpg" alt="Tarian Tradisional China">
+</div>
+</div>
+
+<div id="culture" class="container page">
+<div class="card" id="cultureContent">
+<h2>Budaya Tradisional</h2>
+<img src="https://upload.wikimedia.org/wikipedia/commons/3/3c/Chinese_traditional_dance.jpg" alt="Tarian Tradisional China" id="cultureImg">
+<p id="cultureText">Budaya China terkenal dengan tarian tradisional, kaligrafi, dan pakaian khas Hanfu yang cantik.</p>
+</div>
+</div>
+
+<div id="food" class="container page">
+<div class="card" id="foodContent">
+<h2>Makanan Khas</h2>
+<img src="https://upload.wikimedia.org/wikipedia/commons/6/6f/Dumplings.jpg" alt="Dumpling" id="foodImg">
+<p id="foodText">Dumpling, mie, dan bebek peking adalah makanan populer di China yang terkenal di seluruh dunia.</p>
+</div>
+</div>
+
+<div id="festival" class="container page">
+<div class="card" id="festivalContent">
+<h2>Festival</h2>
+<img src="https://upload.wikimedia.org/wikipedia/commons/5/5c/Chinese_New_Year.jpg" alt="Festival Imlek" id="festivalImg">
+<p id="festivalText">Tahun Baru Imlek dirayakan dengan lampion merah, barongsai, dan pertunjukan kembang api yang meriah.</p>
+</div>
+</div>
+
+<div id="admin" class="container page">
+<div class="card">
+<h2>Edit Konten & Gambar</h2>
+<h3>Budaya</h3>
+<textarea id="editCulture"></textarea>
+<input type="text" id="editCultureImg" placeholder="URL Gambar Baru">
+<button onclick="saveContent('cultureText','editCulture','cultureImg','editCultureImg')">Simpan Budaya</button>
+
+<h3>Makanan</h3>
+<textarea id="editFood"></textarea>
+<input type="text" id="editFoodImg" placeholder="URL Gambar Baru">
+<button onclick="saveContent('foodText','editFood','foodImg','editFoodImg')">Simpan Makanan</button>
+
+<h3>Festival</h3>
+<textarea id="editFestival"></textarea>
+<input type="text" id="editFestivalImg" placeholder="URL Gambar Baru">
+<button onclick="saveContent('festivalText','editFestival','festivalImg','editFestivalImg')">Simpan Festival</button>
+</div>
+</div>
+</div>
+
+<script>
+// Hanya 1 user: chinaculture / 311010
+let users = [
+  {username:'chinaculture', password:'311010'}
+];
+
+function login(){
+    let u = document.getElementById('username').value;
+    let p = document.getElementById('password').value;
+    let valid = users.some(user => user.username === u && user.password === p);
+    if(valid){
+        document.getElementById('login').classList.remove('active');
+        document.getElementById('content').classList.add('active');
+        loadData();
+        startTyping();
+        startParticles();
+    } else {
+        document.getElementById('error').innerText = 'Login gagal';
+    }
+}
+
+function showPage(page){
+    document.querySelectorAll('.page').forEach(p => p.style.display='none');
+    document.getElementById(page).style.display='block';
+}
+
+function saveContent(textId, textInputId, imgId, imgInputId){
+    let textValue = document.getElementById(textInputId).value;
+    document.getElementById(textId).innerText = textValue;
+    localStorage.setItem(textId, textValue);
+
+    let imgUrl = document.getElementById(imgInputId).value;
+    if(imgUrl){
+        document.getElementById(imgId).src = imgUrl;
+        localStorage.setItem(imgId, imgUrl);
+    }
+}
+
+function loadData(){
+    ['cultureText','foodText','festivalText','cultureImg','foodImg','festivalImg'].forEach(id => {
+        let elem = document.getElementById(id);
+        let data = localStorage.getItem(id);
+        if(data){
+            if(elem.tagName==='IMG') elem.src = data;
+            else elem.innerText = data;
+        }
+    });
+}
+
+function startTyping(){
+    let text="Kelas 10 - Tahun 2026";
+    let i=0;
+    let target=document.getElementById('typingText');
+    target.innerHTML='';
+    function type(){
+        if(i<text.length){
+            target.innerHTML+=text.charAt(i);
+            i++;
+            setTimeout(type,80);
+        }
+    }
+    type();
+}
+
+function startParticles(){
+    let canvas=document.getElementById('bg');
+    let ctx=canvas.getContext('2d');
+    canvas.width=window.innerWidth; canvas.height=window.innerHeight;
+    let particles=[];
+    for(let i=0;i<80;i++) particles.push({x:Math.random()*canvas.width,y:Math.random()*canvas.height,r:Math.random()*2+1,dx:Math.random()*1-0.5,dy:Math.random()*1-0.5});
+    function draw(){
+        ctx.clearRect(0,0,canvas.width,canvas.height);
+        particles.forEach(p=>{
+            ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2); ctx.fillStyle='white'; ctx.fill();
+            p.x+=p.dx; p.y+=p.dy;
+            if(p.x<0||p.x>canvas.width) p.dx*=-1;
+            if(p.y<0||p.y>canvas.height) p.dy*=-1;
+        });
+        requestAnimationFrame(draw);
+    }
+    draw();
+}
+
+showPage('home');
+</script>
+
+</body>
+</html>
